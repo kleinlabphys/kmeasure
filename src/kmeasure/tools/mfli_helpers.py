@@ -5,9 +5,23 @@ class MFLIDemodPoller(MultiParameter):
     def __init__(self, name, zi_session, device, poll_time, timeout=10, demod_channel=0):
         super().__init__(
             name,
-            names = ('poll_timestamp','x','y','frequency','phase','dio','auxin0','auxin1'),
+            names = (f'demod{demod_channel+1}_poll_timestamp',
+                     f'demod{demod_channel+1}_x',
+                     f'demod{demod_channel+1}_y',
+                     f'demod{demod_channel+1}_frequency',
+                     f'demod{demod_channel+1}_phase',
+                     f'demod{demod_channel+1}_dio',
+                     f'demod{demod_channel+1}_auxin0',
+                     f'demod{demod_channel+1}_auxin1'),
             shapes = ((),(),(),(),(),(),(),()),
-            labels = ('poll_timestamp','x','y','frequency','phase','dio','auxin0','auxin1'),
+            labels = (f'demod{demod_channel+1}_poll_timestamp',
+                     f'demod{demod_channel+1}_x',
+                     f'demod{demod_channel+1}_y',
+                     f'demod{demod_channel+1}_frequency',
+                     f'demod{demod_channel+1}_phase',
+                     f'demod{demod_channel+1}_dio',
+                     f'demod{demod_channel+1}_auxin0',
+                     f'demod{demod_channel+1}_auxin1'),
             setpoints = ((),(),(),(),(),(),(),()),
             docstring = "QCoDeS friendly wrapper for zhinst poll method. Polls demod 'device' and for poll_param. "
         )

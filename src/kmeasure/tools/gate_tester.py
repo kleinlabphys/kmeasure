@@ -241,9 +241,10 @@ if __name__ == "__main__":
     keithley_1.terminals('front')
     keithley_1.sense.four_wire_measurement(False)
     keithley_1.sense.function('current')
-    
+
     # set sense range to 100 mA 
     keithley_1.sense.range(1e-1)
+   
     keithley_1.source.function('voltage')
 
     tester = GateTester(
