@@ -41,7 +41,7 @@ class MFLIDemodPoller(MultiParameter):
         data = zi_session.poll(poll_time, timeout)
         device.demods[demod_channel].sample.unsubscribe()
 
-        sample_key = list(data.keys())[0]
+        sample_key = list(data.keys())[demod_channel] # changed this
         sample = data[sample_key]
 
         timestamp = np.mean(sample['timestamp'])
